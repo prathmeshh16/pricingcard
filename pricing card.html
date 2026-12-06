@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nimbus Pricing</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 48px 20px;
+      color: #17172b;
+      background: linear-gradient(135deg, #fff8ed, #f7f2ff);
+      font-family: Arial, sans-serif;
+    }
+    .pricing { max-width: 1050px; margin: auto; }
+    .heading { margin-bottom: 32px; text-align: center; }
+    .heading h1 { margin: 0 0 10px; font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -2px; }
+    .heading p { color: #68697e; }
+    .billing { margin-top: 22px; }
+    .billing button {
+      padding: 10px 16px;
+      border: 1px solid #dedcf5;
+      border-radius: 20px;
+      color: #4c45dc;
+      background: white;
+      cursor: pointer;
+    }
+    .billing button.active { color: white; background: #635bff; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      padding: 26px;
+      border: 1px solid #e7e4ef;
+      border-radius: 20px;
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 15px 40px rgba(47,43,108,.08);
+    }
+    .card.popular { border: 2px solid #635bff; }
+    .tag { color: #635bff; font-size: 13px; font-weight: bold; text-transform: uppercase; }
+    .card h2 { margin: 10px 0 6px; }
+    .description { min-height: 44px; color: #68697e; }
+    .price { margin: 22px 0 4px; font-size: 42px; font-weight: bold; letter-spacing: -2px; }
+    .price small { color: #68697e; font-size: 14px; font-weight: normal; letter-spacing: 0; }
+    .note { min-height: 20px; color: #68697e; font-size: 13px; }
+    .card a {
+      display: block;
+      margin: 20px 0;
+      padding: 12px;
+      border-radius: 10px;
+      color: white;
+      background: #17172b;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .popular a { background: #635bff; }
+    .card h3 { font-size: 14px; }
+    .card ul { padding-left: 20px; color: #68697e; line-height: 2; }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; max-width: 480px; margin: auto; }
+      .description { min-height: 0; }
+    }
+
+
+    .theme-toggle {
+        margin-bottom: 18px;
+        padding: 10px 16px;
+        border: 1px solid #e7e4ef;
+        border-radius: 20px;
+        background: white;
+        cursor: pointer;
+      }
+
+      [data-theme="dark"] body {
+        color: #f3f2ff;
+        background: #171523;
+      }
+
+      [data-theme="dark"] .card {
+        color: #f3f2ff;
+        background: #222237;
+        border-color: #3a3a54;
+      }
+
+      [data-theme="dark"] .heading p,
+      [data-theme="dark"] .description,
+      [data-theme="dark"] .note,
+      [data-theme="dark"] .price small,
+      [data-theme="dark"] .card ul {
+        color: #b2b2c8;
+      }
+
+      [data-theme="dark"] .theme-toggle {
+        color: #f3f2ff;
+        background: #222237;
+        border-color: #3a3a54;
+      }
+  </style>
+</head>
+<body>
+  <main class="pricing">
+    <header class="heading">
+      <button class="theme-toggle ml-auto" id="themeToggle" type="button">
+  🌙 Dark mode
+      </button>
+      <div class="tag">Simple, flexible pricing</div>
+      <h1>A plan for your next big idea.</h1>
+      <p>Choose the plan that works for you. You can change it any time.</p>
+      <div class="billing" aria-label="Choose billing period">
+        <button class="active" data-period="monthly">Monthly</button>
+        <button data-period="yearly">Yearly — save 20%</button>
+      </div>
+    </header>
+
+    <section class="cards" aria-label="Pricing plans">
+      <article class="card" data-monthly="0" data-yearly="0">
+        <div class="tag">For getting started</div>
+        <h2>Starter</h2>
+        <p class="description">The essentials for personal projects.</p>
+        <div class="price">$<span>0</span><small> / month</small></div>
+        <p class="note">Free forever</p>
+        <a href="#contact">Start for free</a>
+        <h3>What’s included</h3>
+        <ul><li>3 active projects</li><li>Basic planning tools</li><li>2 collaborators</li></ul>
+      </article>
+
+      <article class="card popular" data-monthly="12" data-yearly="9.60">
+        <div class="tag">Most popular</div>
+        <h2>Growth</h2>
+        <p class="description">More space for your growing team.</p>
+        <div class="price">$<span>12</span><small> / month</small></div>
+        <p class="note">Billed monthly</p>
+        <a href="#contact">Try it free</a>
+        <h3>Everything in Starter, plus</h3>
+        <ul><li>Unlimited projects</li><li>Advanced views</li><li>Unlimited collaborators</li></ul>
+      </article>
+
+      <article class="card" data-monthly="29" data-yearly="23.20">
+        <div class="tag">For bigger teams</div>
+        <h2>Scale</h2>
+        <p class="description">More control for your biggest work.</p>
+        <div class="price">$<span>29</span><small> / month</small></div>
+        <p class="note">Billed monthly</p>
+        <a href="#contact">Contact us</a>
+        <h3>Everything in Growth, plus</h3>
+        <ul><li>Team permissions</li><li>Custom workflows</li><li>Priority support</li></ul>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('[data-period]');
+    const cards = document.querySelectorAll('.card');
+    
+  const themeToggle = document.querySelector("#themeToggle");
+
+  themeToggle.addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme !== "dark";
+
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    themeToggle.textContent = dark ? "☀️ Light mode" : "🌙 Dark mode";
+  
+
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const period = button.dataset.period;
+
+        buttons.forEach(item => item.classList.toggle('active', item === button));
+        cards.forEach(card => {
+          const price = Number(card.dataset[period]);
+          card.querySelector('.price span').textContent = price === 0 ? '0' : String(price);
+          card.querySelector('.price small').textContent = period === 'yearly'
+            ? ' / month, billed yearly'
+            : ' / month';
+          card.querySelector('.note').textContent = price === 0
+            ? 'Free forever'
+            : period === 'yearly'
+              ? `Billed $${(price * 12).toFixed(2)} yearly`
+              : 'Billed monthly';
+          
+              
+        });
+      });
+    });
+    });
+  </script>
+</body>
+</html>
